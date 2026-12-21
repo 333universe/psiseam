@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psiseam"
+version = "0.1.0"
+description = "Quadratic State-Evolution (Psi = M * R^2) & Timing Router Engine for Agentic Context Curation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "333universe" }
+]
+keywords = [
+    "mcp",
+    "agentic-ai",
+    "context-curation",
+    "event-segmentation",
+    "timing-router",
+    "state-evolution"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+neural = ["numpy>=1.24.0"]
+aws = ["boto3>=1.28.0"]
+
+[project.scripts]
+psiseam-mcp = "psiseam.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["psiseam*"]
