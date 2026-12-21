@@ -1,0 +1,45 @@
+name: PsiSeam CI & 64-Bit Conservation Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-psiseam:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install PsiSeam package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run 20-step LLM agent benchmark & verify 64-bit conservation
+        run: |
+          python benchmarks/llm_agent_20.py
+
+      - name: Verify MCP stdio JSON-RPC server handshake
+        run: |
+          python -c '
+          import json, subprocess
+          req = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"
+          proc = subprocess.run(["psiseam-mcp"], input=req, text=True, capture_output=True, check=True)
+          resp = json.loads(proc.stdout.strip())
+          tools = [t["name"] for t in resp["result"]["tools"]]
+          assert "psiseam_evaluate_gate" in tools, f"Missing evaluate tool: {tools}"
+          assert "psiseam_reset_session" in tools, f"Missing reset tool: {tools}"
+          print("MCP server verified:", tools)
+          '
