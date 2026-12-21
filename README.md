@@ -51,3 +51,4 @@ psiseam/
 │   └── llm_agent_20.py          # 20-step coding agent benchmark vs. EM-LLM & token budgets
 └── docs/                        # Formal specifications
     └── psiseam_whitepaper.pdf   # Full mathematical derivation & benchmark whitepaper
+ 
