@@ -1,5 +1,11 @@
 
 # PsiSeam (Ψ-Seam) — Timing Router & Context Curation Engine
+# PsiSeam (Ψ-Seam) — Timing Router & Context Curation Engine
+
+[![PsiSeam CI & 64-Bit Conservation Check](https://github.com)](https://github.com)
+[![License: MIT](https://shields.io)](LICENSE)
+[![Python 3.9+](https://shields.io)](pyproject.toml)
+
 
 **PsiSeam** is a deterministic, zero-latency timing router and telemetry governor built on the **3+1 Holographic Systems Architecture** and the quadratic state-evolution law:
 
