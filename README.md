@@ -1,6 +1,5 @@
 
 # PsiSeam (Ψ-Seam) — Timing Router & Context Curation Engine
-# PsiSeam (Ψ-Seam) — Timing Router & Context Curation Engine
 
 [![PsiSeam CI & 64-Bit Conservation Check](https://github.com)](https://github.com)
 [![License: MIT](https://shields.io)](LICENSE)
